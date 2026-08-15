@@ -1,20 +1,7 @@
 #pragma once
 
 #include <Arduino.h>
-
-// Pin-swapped mux routing (see README mapping table).
-// Index 0 = RV1 (top-left, K8) … index 8 = RV9 (bottom-right, K9).
-constexpr uint8_t MUX_CHANNELS[9] = {7, 6, 5, 4, 3, 2, 1, 0, 8};
-
-// Mux channel (0–8) → silkscreen net K1..K9
-constexpr uint8_t MUX_CHANNEL_TO_KEY[9] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
-
-// RV index (0 = RV1 … 8 = RV9) → silkscreen net K1..K9
-constexpr uint8_t RV_TO_KEY[9] = {8, 7, 6, 5, 4, 3, 2, 1, 9};
-
-constexpr uint8_t POTS_PER_BOARD = 9;
-constexpr uint8_t MUX_CHANNELS_USED = 9;
-constexpr uint8_t MUX_SETTLE_US = 50;
+#include "../move_your_bibi_mapping.h"
 
 struct MuxPins {
   uint8_t s0;
@@ -49,7 +36,7 @@ class MoveYourBibi {
     return analogRead(adcPin_);
   }
 
-  // rvIndex: 0 = RV1 … 8 = RV9
+  // rvIndex: 0 = RV1 � 8 = RV9
   uint16_t readRv(uint8_t rvIndex) {
     return readRawChannel(MUX_CHANNELS[rvIndex]);
   }
@@ -64,7 +51,7 @@ class MoveYourBibi {
     return 0;
   }
 
-  // values[channel] indexed by mux channel 0..8 (K1 at [0], K8 at [7], —)
+  // values[channel] indexed by mux channel 0..8 (K1 at [0], K8 at [7], �)
   void readAllByMuxChannel(uint16_t* values) {
     for (uint8_t channel = 0; channel < MUX_CHANNELS_USED; ++channel) {
       values[channel] = readRawChannel(channel);

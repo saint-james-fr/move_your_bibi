@@ -11,7 +11,7 @@
 //
 // Increase BOARD_COUNT and add entries to ADC_PINS[] to scale further.
 
-#include "../../include/move_your_bibi.h"
+#include "../../../include/arduino/move_your_bibi.h"
 
 constexpr MuxPins SELECT_PINS = {15, 16, 17, 18};
 

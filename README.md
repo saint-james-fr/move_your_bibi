@@ -66,7 +66,11 @@ move_your_bibi/
 │   ├── Source/     # EasyEDA Pro project (.eprj2)
 │   ├── Gerbers/    # Fabrication archives (.zip)
 │   └── PDF/        # Schematic, PCB layout, BOM, and board renders
-├── Software/       # Firmware and code examples (Arduino / Daisy / generic MCU)
+├── Software/       # Firmware drivers + examples
+│   ├── include/    # Drivers (arduino/, libdaisy/) + shared mapping
+│   └── examples/   # All runnable examples
+│       ├── arduino/
+│       └── libdaisy/
 ├── LICENSE         # CERN-OHL-W-2.0
 └── README.md
 ```
@@ -86,7 +90,11 @@ Design files were created in EasyEDA Pro.
 
 ## 💻 Software
 
-Examples live in [`Software/`](Software/) (Arduino-style C++, MIT). They work on any **3.3 V** MCU with **4 GPIO outputs** and **1 ADC pin per board** in the chain.
+Examples live in [`Software/examples/`](Software/examples/) (Arduino + **libDaisy**). They work on any **3.3 V** MCU with **4 GPIO outputs** and **1 ADC pin per board** in the chain.
+
+Clone [libDaisy](https://github.com/electro-smith/libDaisy) into `Software/libDaisy` for the libDaisy builds.
+
+> libDaisy's built-in `AdcChannelConfig::InitMux()` targets **CD405x** (3 select lines, 8 inputs). Move Your Bibi uses a **CD74HC4067** (4 lines, 9 pots) — our libDaisy driver toggles GPIO manually and reads one ADC channel.
 
 ### Pin mapping (pin swapping)
 
@@ -120,14 +128,12 @@ Pot traces were **pin-swapped** on the PCB so power and signal lines do not cros
 
 Mux channels **9–15** are tied to **GND** on the board and are unused.
 
-**In code** — index `0` = RV1, … index `8` = RV9 (see `Software/include/move_your_bibi.h`):
+**In code** — index `0` = RV1, … index `8` = RV9 (see `Software/include/move_your_bibi_mapping.h`):
 
 ```cpp
 // RV index (0 = RV1 … 8 = RV9) → mux channel to select (S3:S2:S1:S0)
 const uint8_t MUX_CHANNELS[9] = {7, 6, 5, 4, 3, 2, 1, 0, 8};
 ```
-
-Examples:
 
 - Read **RV1** (`K8`, top-left) → `MUX_CHANNELS[0]` → set address to **7**
 - Read **RV9** (`K9`, bottom-right) → `MUX_CHANNELS[8]` → set address to **8**
@@ -135,11 +141,20 @@ Examples:
 
 ### Examples
 
-| Sketch                                                              | Boards | ADC pins on MCU    | Wiring recap                                                                |
-| :------------------------------------------------------------------ | :----: | :----------------- | :-------------------------------------------------------------------------- |
-| [`01_single_board`](Software/examples/01_single_board/)             |   1    | 1 (`ADC1`)         | Standard Pod / Dupont hookup                                                |
-| [`02_daisy_chain_2`](Software/examples/02_daisy_chain_2/)           |   2    | 2 (`ADC1`, `ADC2`) | Cross-cable: Board 2 `ADC1` → Board 1 `ADC2`                                |
-| [`03_daisy_chain_3_plus`](Software/examples/03_daisy_chain_3_plus/) |   3+   | 1 per board        | Shared bus + flying jumpers from each board `ADC1` to a free MCU analog pin |
+| Example | Path | Boards | ADC pins | Platform |
+| :------ | :--- | :----: | :------- | :------- |
+| Single board | [`examples/arduino/01_single_board`](Software/examples/arduino/01_single_board/) | 1 | 1 (`ADC1`) | Arduino |
+| Daisy chain ×2 | [`examples/arduino/02_daisy_chain_2`](Software/examples/arduino/02_daisy_chain_2/) | 2 | 2 (`ADC1`, `ADC2`) | Arduino |
+| Daisy chain ×3+ | [`examples/arduino/03_daisy_chain_3_plus`](Software/examples/arduino/03_daisy_chain_3_plus/) | 3+ | 1 per board | Arduino |
+| Single board | [`examples/libdaisy/01_single_board`](Software/examples/libdaisy/01_single_board/) | 1 | 1 (`ADC1`) | libDaisy / Daisy Pod |
+
+**libDaisy build:** `cd Software/examples/libdaisy/01_single_board && make && make program-dfu` — USB serial @ 115200.
+
+Default Pod pins (`PodPins::Default()`): `S0`–`S3` = `D7`–`D10`, `ADC1` = `A1` (`D16`) on Move Your Bibi `J1`.
+
+**Arduino daisy-chain wiring recap:**
+- 2 boards: cross-cable Board 2 `ADC1` → Board 1 `ADC2`
+- 3+ boards: shared bus + flying jumpers from each board `ADC1` to a free MCU analog pin
 
 All chained boards share **`3V3A`**, **`GND`**, and **`S0`–`S3`**. Only the analog return path differs per board.
 

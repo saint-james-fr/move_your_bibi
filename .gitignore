@@ -17,3 +17,7 @@ Desktop.ini
 # EasyEDA backups
 *.eprj2.bak
 *.tmp
+
+# Firmware builds / vendored libDaisy
+Software/libDaisy/
+Software/examples/**/build/

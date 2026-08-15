@@ -8,7 +8,7 @@
 //   Board 1 ADC1 → MCU analog pin A0
 //   Board 1 ADC2 → MCU analog pin A1  (carries Board 2 signal)
 
-#include "../../include/move_your_bibi.h"
+#include "../../../include/arduino/move_your_bibi.h"
 
 constexpr MuxPins SELECT_PINS = {15, 16, 17, 18};
 constexpr uint8_t ADC_PINS[] = {A0, A1}; // Board 1, Board 2
