@@ -71,6 +71,8 @@ move_your_bibi/
 │   └── examples/   # All runnable examples
 │       ├── arduino/
 │       └── libdaisy/
+├── AGENTS.md       # Integration guide + copy-paste prompt for coding agents
+├── .cursor/skills/ # Cursor skill (move-your-bibi)
 ├── LICENSE         # CERN-OHL-W-2.0
 └── README.md
 ```
@@ -87,6 +89,12 @@ Design files were created in EasyEDA Pro.
   - `Gerber_move your bibi_PCB2_PCB_Multifiles.pdf` — full export (schematic, PCB layout, BOM, renders)
 - The board was designed to use JLCPCB's **SMT Assembly** service (Top side) for surface-mount components (Multiplexer + Capacitor). Through-hole components are soldered manually.
 - SMT parts use **LCSC warehouse** (`Entrepôt`) references for JLCPCB assembly (`C496123`, `C14663`).
+
+## 🤖 Integrating into your firmware (AI / agents)
+
+To add Move Your Bibi to **your own** sketch or synth project, use **[AGENTS.md](AGENTS.md)** — it has wiring checklists, the pin-swapping rules, minimal Arduino/libDaisy snippets, and a **copy-paste prompt** you can drop into Cursor (or any coding agent) in another repo.
+
+Quick start for agents in this repo: [`.cursor/skills/move-your-bibi/SKILL.md`](.cursor/skills/move-your-bibi/SKILL.md).
 
 ## 💻 Software
 
