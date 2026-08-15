@@ -10,6 +10,20 @@ The project started as a **Daisy Seed / Daisy Pod** expansion: the `J1`/`J2` hea
 
 To save microcontroller pins, the board uses a **CD74HC4067** analog multiplexer (16 channels). Routing has been optimized for clean signal reading thanks to a dedicated decoupling capacitor and a dual ground plane (Top/Bottom).
 
+## 🤝 Similar Projects & What Makes This Different
+
+Plenty of excellent open projects already use the **CD74HC4067** to multiply analog inputs — and they are worth studying:
+
+- **[RobTillaart/HC4067](https://github.com/RobTillaart/HC4067)** — mature Arduino library for the 4067 chip itself.
+- **[sparkfun/Analog_Digital_MUX_Breakout](https://github.com/sparkfun/Analog_Digital_MUX_Breakout)** — bare breakout board (chip only, no pots).
+- **[ghostintranslation/motherboard9](https://github.com/ghostintranslation/motherboard9)** — 9-control Eurorack platform (Teensy 4 + mux matrix for pots, encoders, buttons).
+- **[kinoshita-lab/8-knobs-san](https://github.com/kinoshita-lab/8-knobs-san)** — compact 8-pot PCB with mux; supports chaining boards via `/Enable`.
+- **[Testbild-synth/super-sweet-16](https://github.com/Testbild-synth/super-sweet-16)** — 16-pot Eurorack module with a 4067 on a single PCB.
+- **[electro-smith/DaisyExamples](https://github.com/electro-smith/DaisyExamples/tree/master/pod)** — official Daisy Pod firmware examples (2 onboard pots; no 9-pot expansion shield).
+- **[tttapa/Control-Surface](https://github.com/tttapa/Control-Surface)** — full MIDI controller framework with multiplexer support.
+
+**Move Your Bibi** sits in a different niche. Those projects typically give you a **library**, a **bare mux breakout**, or a **platform tied to one ecosystem** (Teensy Eurorack, Arduino Nano, etc.). This repo ships a **complete, fabricatable shield**: 9 hand-soldered Alpha tall trimmers, SMT-assembled mux, Gerbers, schematic PDFs, and a **documented pin-swapping lookup table** (`RV1`–`RV9` → mux channel) so firmware reads the correct pot without guesswork. It is **Daisy Pod pinout-native** (`J1`/`J2`) yet **MCU-agnostic** at 3.3 V, and it documents a **daisy-chain wiring strategy** (shared `S0`–`S3` bus, cross-cable `ADC1`→`ADC2` hack, flying jumpers for 3+ boards) that most generic 4067 tutorials do not cover. If you only need the chip on a breadboard, SparkFun + RobTillaart are the right starting point; if you want a **ready-to-mount 9-knob expansion** with open hardware files and copy-paste firmware, that is what this project is for.
+
 ## 🔗 Daisy-Chaining Capabilities (Expand Your Setup!)
 
 While a single "Move Your Bibi" board gives you 9 potentiometers, the real magic lies in its ability to be daisy-chained. You can link multiple boards together to build a massive controller using the exact same 4 digital address pins (S0-S3) and just one extra ADC pin per board!
