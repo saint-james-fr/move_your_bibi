@@ -1,5 +1,7 @@
 # 🧙‍♂️ Move Your Bibi - Daisy Pod Expansion
 
+![Move Your Bibi](Assets/hero.png)
+
 ## 🌟 About the Project
 
 "Move Your Bibi" is an expansion board (shield/breakout) designed to add **9 analog inputs (potentiometers)** to the Electro-Smith Daisy Pod platform.
