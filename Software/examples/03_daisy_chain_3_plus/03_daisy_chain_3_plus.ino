@@ -3,11 +3,11 @@
 // Shared bus across all boards:
 //   3V3A, GND, S0, S1, S2, S3
 //
-// Flying jumpers (each board ADC1 ? a free MCU analog pin):
-//   Board 1 ADC1 ? A0
-//   Board 2 ADC1 ? A1
-//   Board 3 ADC1 ? A2
-//   Board N ADC1 ? A(N-1)  (or any free ADC on your MCU)
+// Flying jumpers (each board ADC1 → a free MCU analog pin):
+//   Board 1 ADC1 → A0
+//   Board 2 ADC1 → A1
+//   Board 3 ADC1 → A2
+//   Board N ADC1 → A(N-1)  (or any free ADC on your MCU)
 //
 // Increase BOARD_COUNT and add entries to ADC_PINS[] to scale further.
 
@@ -30,7 +30,7 @@ void setup() {
   }
 
   chain.begin();
-  Serial.print("Move Your Bibi � ");
+  Serial.print("Move Your Bibi — ");
   Serial.print(BOARD_COUNT);
   Serial.print(" boards, ");
   Serial.print(chain.totalPots());

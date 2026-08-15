@@ -4,9 +4,9 @@
 //   3V3A, GND, S0, S1, S2, S3
 //
 // Cross-cable hack:
-//   Board 2 ADC1  ?  Board 1 ADC2 (J1 pin 7)
-//   Board 1 ADC1  ?  MCU analog pin A0
-//   Board 1 ADC2  ?  MCU analog pin A1  (carries Board 2 signal)
+//   Board 2 ADC1 → Board 1 ADC2 (J1 pin 7)
+//   Board 1 ADC1 → MCU analog pin A0
+//   Board 1 ADC2 → MCU analog pin A1  (carries Board 2 signal)
 
 #include "../../include/move_your_bibi.h"
 
@@ -22,7 +22,7 @@ void setup() {
   }
 
   chain.begin();
-  Serial.println("Move Your Bibi � 2 boards, 18 pots");
+  Serial.println("Move Your Bibi — 2 boards, 18 pots");
 }
 
 void loop() {
