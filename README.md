@@ -2,6 +2,10 @@
 
 ![Move Your Bibi](Assets/hero.png)
 
+![Move Your Bibi on Daisy Pod](Assets/pic1.jpeg)
+
+![Move Your Bibi PCB and enclosure](Assets/pic2.jpeg)
+
 ## 🌟 About the Project
 
 "Move Your Bibi" is an expansion board (shield/breakout) designed to add **9 analog inputs (potentiometers)** using a single **ADC pin** plus **4 digital address lines** (`S0`–`S3`).
