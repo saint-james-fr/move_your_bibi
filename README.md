@@ -159,8 +159,11 @@ const uint8_t MUX_CHANNELS[9] = {7, 6, 5, 4, 3, 2, 1, 0, 8};
 | Daisy chain ×2 | [`examples/arduino/02_daisy_chain_2`](Software/examples/arduino/02_daisy_chain_2/) | 2 | 2 (`ADC1`, `ADC2`) | Arduino |
 | Daisy chain ×3+ | [`examples/arduino/03_daisy_chain_3_plus`](Software/examples/arduino/03_daisy_chain_3_plus/) | 3+ | 1 per board | Arduino |
 | Single board | [`examples/libdaisy/01_single_board`](Software/examples/libdaisy/01_single_board/) | 1 | 1 (`ADC1`) | libDaisy / Daisy Pod |
+| Daisy chain ×2 | [`examples/libdaisy/02_daisy_chain_2`](Software/examples/libdaisy/02_daisy_chain_2/) | 2 | 2 (`A1`, `A2`) | libDaisy / Daisy Pod |
 
 **libDaisy build:** `cd Software/examples/libdaisy/01_single_board && make && make program-dfu` — USB serial @ 115200.
+
+For daisy-chained boards on libDaisy, use the **`Chain`** class (`Init` for a dedicated ADC, or `InitMux` + `BeginAdcPoll`/`EndAdcPoll` when sharing ADC with other onboard controls). Up to **5 boards** (`Chain::kMaxBoards`).
 
 Default Pod pins (`PodPins::Default()`): `S0`–`S3` = `D7`–`D10`, `ADC1` = `A1` (`D16`) on Move Your Bibi `J1`.
 
